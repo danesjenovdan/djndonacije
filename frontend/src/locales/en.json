@@ -56,7 +56,7 @@
     "error": "An error occurred.",
     "noSuchUser": "The user with this information does not exist.",
     "help": "Contact us at <a href='mailto:{email}'>{email}</a>, and we will solve the problem as soon as possible.",
-    "cancelSubscriptionError": "An error occurred. Your subscription status is still the same.<br />Write to us at <a href='mailto:vsi@danesjenovdan.si'>vsi@danesjenovdan.si</a> and we will resolve the issue immediately.",
+    "cancelSubscriptionError": "An error occurred. Your subscription status is still the same.<br />Write to us at <a href='mailto:vop@danesjenovdan.si'>vop@danesjenovdan.si</a> and we will resolve the issue immediately.",
     "unsubscribeObcasnik": "Unsubscribe from Občasnik.",
     "unsubscribeObcasnikNote": "By selecting this option, we will unsubscribe you from our newsletter Občasnik. If you are receiving any other newsletter managed by Danes je nov dan, you can still expect to receive it in your inbox.",
     "unsubscribeNewsletter": "Unsubscribe from",
@@ -71,7 +71,7 @@
   },
   "manageDonationsView": {
     "cancelDonation": "The monthly donation for {don} has been successfully canceled.",
-    "cancelDonationError": "An error occurred. Your monthly donation is still active.<br />Write to us at <a href=\"mailto{'@'}danesjenovdan.si\">vsi{'@'}danesjenovdan.si</a> and we will resolve the issue immediately.",
+    "cancelDonationError": "An error occurred. Your monthly donation is still active.<br />Write to us at <a href='mailto:vop@danesjenovdan.si'>vop@danesjenovdan.si</a> and we will resolve the issue immediately.",
     "cancelMyDonation": "Unsubscribe me from donations managed by Danes je nov dan",
     "confirmCancellation": "Yes, I confirm the cancellation.",
     "noActiveDonation": "You currently don't have any active monthly donations.",
@@ -87,7 +87,7 @@
   },
   "paymentErrorView": {
     "title": "PAYMENT ERROR!",
-    "note": "An error occurred and our server could not resolve it.<br /><br />We haven’t charged you anything; all the money is still on your card. We suggest going back to <a href=\"{startHref}\">the start</a> and trying again. If it doesn’t work, please write to us at {'<a href=\"mailto:vsi@danesjenovdan.si\">vsi@danesjenovdan.si</a>'} and we will try to help you."
+    "note": "An error occurred and our server could not resolve it.<br /><br />We haven’t charged you anything; all the money is still on your card. We suggest going back to <a href=\"{startHref}\">the start</a> and trying again. If it doesn’t work, please write to us at <a href='mailto:vop@danesjenovdan.si'>vop@danesjenovdan.si</a> and we will try to help you."
   },
   "newsletterSignup": {
     "title": "Newsletter Signup",

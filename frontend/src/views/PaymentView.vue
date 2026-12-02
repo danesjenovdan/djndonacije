@@ -9,7 +9,7 @@
       </p>
       <p>
         {{ $t("paymentView.errorHelp1") }}
-        <a href="mailto:vsi@danesjenovdan.si">vsi@danesjenovdan.si</a>
+        <a href="mailto:vop@danesjenovdan.si">vop@danesjenovdan.si</a>
         {{ $t("paymentView.errorHelp2") }}
       </p>
     </div>
