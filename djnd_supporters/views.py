@@ -352,7 +352,7 @@ def import_bank_transactions(request):
         account_id = request.POST.get("account_id")
         try:
             account = models.Account.objects.get(id=account_id)
-        except (TypeError, ValueError, models.Account.DoesNotExist):
+        except TypeError, ValueError, models.Account.DoesNotExist:
             return render(
                 request,
                 "admin/djnd_supporters/transaction/upload_bank_transactions.html",
