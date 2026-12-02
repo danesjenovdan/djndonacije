@@ -56,7 +56,7 @@
         "error": "Zgodila se je napaka.",
         "noSuchUser": "Uporabnik_ca s temi podatki ne obstaja.",
         "help": "Piši nam na <a href='mailto:{email}'>{email}</a> in bomo takoj razrešili težavo.",
-        "cancelSubscriptionError": "Zgodila se je napaka. Stanje prijav je še vedno enako.<br />Piši nam na <a href='mailto:vsi@danesjenovdan.si'>vsi@danesjenovdan.si</a> in bomo takoj razrešili težavo.",
+        "cancelSubscriptionError": "Zgodila se je napaka. Stanje prijav je še vedno enako.<br />Piši nam na <a href='mailto:vop@danesjenovdan.si'>vop@danesjenovdan.si</a> in bomo takoj razrešili težavo.",
         "unsubscribeObcasnik": "Odjavi me od Občasnika.",
         "unsubscribeObcasnikNote": "Z izbiro te možnosti te bomo odjavili od našega Občasnika. Če prejemaš kakšen drug novičnik, za katerega skrbimo na Danes je nov dan, pa ga lahko še naprej pričakuješ v nabiralniku.",
         "unsubscribeNewsletter": "Odjavi me od novičnika",
@@ -71,7 +71,7 @@
     },
     "manageDonationsView": {
         "cancelDonation": "Mesečna donacija za {don} je uspešno prekinjena.",
-        "cancelDonationError": "Zgodila se je napaka. Tvoja mesečna donacija je še vedno aktivna.<br />Piši nam na <a href='mailto:vsi@danesjenovdan.si'>vsi@danesjenovdan.si</a> in bomo takoj razrešili težavo.",
+        "cancelDonationError": "Zgodila se je napaka. Tvoja mesečna donacija je še vedno aktivna.<br />Piši nam na <a href='mailto:vop@danesjenovdan.si'>vop@danesjenovdan.si</a> in bomo takoj razrešili težavo.",
         "cancelMyDonation": "Odjavi me od donacij, ki jih upravlja Danes je nov dan",
         "confirmCancellation": "Da, potrjujem preklic.",
         "noActiveDonation": "Trenutno nimaš aktivne nobene mesečne donacije.",
@@ -87,7 +87,7 @@
     },
     "paymentErrorView": {
         "title": "NAPAKA PRI PLAČILU!",
-        "note": "Zgodila se je napaka in naš strežnik je ni mogel rešiti.<br /><br />Zaračunali ti nismo ničesar, ves denar je še vedno na tvoji kartici. Predlagamo, da greš nazaj <a href=\"{startHref}\">na začetek</a> in poskusiš ponovno. Če ne bo šlo, nam piši na {'<a href=\"mailto:vsi@danesjenovdan.si\">vsi@danesjenovdan.si</a>'} in ti bomo poskusili pomagati."
+        "note": "Zgodila se je napaka in naš strežnik je ni mogel rešiti.<br /><br />Zaračunali ti nismo ničesar, ves denar je še vedno na tvoji kartici. Predlagamo, da greš nazaj <a href=\"{startHref}\">na začetek</a> in poskusiš ponovno. Če ne bo šlo, nam piši na <a href='mailto:vop@danesjenovdan.si'>vop@danesjenovdan.si</a> in ti bomo poskusili pomagati."
     },
     "newsletterSignup": {
         "title": "Prijava na novičnik",

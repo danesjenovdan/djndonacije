@@ -35,7 +35,7 @@
       <p
         class="my-3"
         v-html="
-          $t('manageNewsletterView.help', { email: 'vsi@danesjenovdan.si' })
+          $t('manageNewsletterView.help', { email: 'vop@danesjenovdan.si' })
         "
       ></p>
       <!-- eslint-enable vue/no-v-html -->
