@@ -6,23 +6,38 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('djnd_supporters', '0069_auto_20260710_0959'),
+        ("djnd_supporters", "0069_auto_20260710_0959"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='donationcampaign',
-            name='terms_of_use_text',
-            field=models.TextField(blank=True, help_text="Če se začne z 'html:' potem se bo interpretiralo kot html, npr. za dodajanje linkov, odebelitev, ipd. V htmlju se link definiran spodaj ne upošteva - dodaj linke direktno v html.", null=True, verbose_name="Pogoji doniranja - besedilo, ki se prikaže namesto povezave, npr. 'Pogoji doniranja'"),
+            model_name="donationcampaign",
+            name="terms_of_use_text",
+            field=models.TextField(
+                blank=True,
+                help_text="Če se začne z 'html:' potem se bo interpretiralo kot html, npr. za dodajanje linkov, odebelitev, ipd. V htmlju se link definiran spodaj ne upošteva - dodaj linke direktno v html.",
+                null=True,
+                verbose_name="Pogoji doniranja - besedilo, ki se prikaže namesto povezave, npr. 'Pogoji doniranja'",
+            ),
         ),
         migrations.AlterField(
-            model_name='donationcampaign',
-            name='terms_of_use_text_en',
-            field=models.TextField(blank=True, help_text="Če se začne z 'html:' potem se bo interpretiralo kot html, npr. za dodajanje linkov, odebelitev, ipd. V htmlju se link definiran spodaj ne upošteva - dodaj linke direktno v html.", null=True, verbose_name="Pogoji doniranja - besedilo, ki se prikaže namesto povezave, npr. 'Pogoji doniranja'"),
+            model_name="donationcampaign",
+            name="terms_of_use_text_en",
+            field=models.TextField(
+                blank=True,
+                help_text="Če se začne z 'html:' potem se bo interpretiralo kot html, npr. za dodajanje linkov, odebelitev, ipd. V htmlju se link definiran spodaj ne upošteva - dodaj linke direktno v html.",
+                null=True,
+                verbose_name="Pogoji doniranja - besedilo, ki se prikaže namesto povezave, npr. 'Pogoji doniranja'",
+            ),
         ),
         migrations.AlterField(
-            model_name='donationcampaign',
-            name='terms_of_use_text_sl',
-            field=models.TextField(blank=True, help_text="Če se začne z 'html:' potem se bo interpretiralo kot html, npr. za dodajanje linkov, odebelitev, ipd. V htmlju se link definiran spodaj ne upošteva - dodaj linke direktno v html.", null=True, verbose_name="Pogoji doniranja - besedilo, ki se prikaže namesto povezave, npr. 'Pogoji doniranja'"),
+            model_name="donationcampaign",
+            name="terms_of_use_text_sl",
+            field=models.TextField(
+                blank=True,
+                help_text="Če se začne z 'html:' potem se bo interpretiralo kot html, npr. za dodajanje linkov, odebelitev, ipd. V htmlju se link definiran spodaj ne upošteva - dodaj linke direktno v html.",
+                null=True,
+                verbose_name="Pogoji doniranja - besedilo, ki se prikaže namesto povezave, npr. 'Pogoji doniranja'",
+            ),
         ),
     ]
