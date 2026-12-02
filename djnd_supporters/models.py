@@ -371,11 +371,15 @@ class DonationCampaign(Timestamped):
         blank=True,
         help_text="Pogoji doniranja - datoteka se prikaže kot povezava na strani z donacijami",
     )
-    terms_of_use_text = models.CharField(
-        max_length=256,
+    terms_of_use_text = models.TextField(
         null=True,
         blank=True,
         verbose_name="Pogoji doniranja - besedilo, ki se prikaže namesto povezave, npr. 'Pogoji doniranja'",
+        help_text=(
+            "Če se začne z 'html:' potem se bo interpretiralo kot html, "
+            "npr. za dodajanje linkov, odebelitev, ipd. V htmlju se link definiran spodaj ne "
+            "upošteva - dodaj linke direktno v html."
+        ),
     )
 
     def __str__(self):
