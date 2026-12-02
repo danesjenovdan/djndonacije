@@ -31,9 +31,15 @@
       </div>
     </div>
     <div v-if="showTerms" class="checkout-stage__terms">
-      <a :href="termsUrl" target="_blank">
-        {{ termsText }}
-      </a>
+      <span
+        v-if="termsText.startsWith('html:')"
+        v-html="termsText.slice(5)"
+      ></span>
+      <span v-else>
+        <a :href="termsUrl" target="_blank">
+          {{ termsText }}
+        </a>
+      </span>
     </div>
     <div v-if="showDjndFooter" class="checkout-stage__footer_djnd">
       <hr />
@@ -187,16 +193,19 @@ export default {
     margin-bottom: 1rem;
     text-align: center;
 
-    a {
-      color: inherit;
+    span {
       font-size: 1rem;
       font-weight: 300;
-      font-style: italic;
-      text-decoration: underline;
 
       @include media-breakpoint-up(md) {
         font-size: 1.25rem;
       }
+    }
+
+    :deep(a) {
+      color: inherit;
+      font-style: italic;
+      text-decoration: underline;
 
       &:hover {
         text-decoration: none;
