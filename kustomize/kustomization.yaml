@@ -25,12 +25,12 @@ resources:
 images:
   - name: podpri
     newName: rg.fr-par.scw.cloud/djnd/podpri
-    newTag: 'c26e2eab90302836da840ea3d0b3822ab679a5ac'
+    newTag: '0827ba331beb88aeeecb62d092c67dbc888b1cfd'
 
   - name: podpri-frontend
     newName: rg.fr-par.scw.cloud/djnd/podpri-frontend
-    newTag: 'c26e2eab90302836da840ea3d0b3822ab679a5ac'
+    newTag: '0827ba331beb88aeeecb62d092c67dbc888b1cfd'
   
   - name: podpri-mautic
     newName: rg.fr-par.scw.cloud/djnd/podpri-mautic
-    newTag: 'c26e2eab90302836da840ea3d0b3822ab679a5ac'
+    newTag: '0827ba331beb88aeeecb62d092c67dbc888b1cfd'
