@@ -3,12 +3,15 @@ from enum import Enum
 from io import BytesIO
 from secrets import token_hex
 
+import requests
 from behaviors.behaviors import Published, Timestamped
 from django.conf import settings
 from django.contrib.auth.models import User
 from django.core.files.base import ContentFile
 from django.core.validators import URLValidator
 from django.db import models
+from django.template import engines
+from django.utils.html import escapejs
 from PIL import Image as PILImage
 
 from djnd_supporters.mautic_api import MauticApi
@@ -221,6 +224,103 @@ class Image(Timestamped):
         temp_thumb.close()
 
         return True
+
+
+class DonationNotificationHook(Timestamped):
+    campaigns = models.ManyToManyField(
+        "DonationCampaign",
+        blank=True,
+        related_name="notification_hooks",
+    )
+
+    class Method(models.TextChoices):
+        GET = "GET", "GET"
+        # OPTIONS = "OPTIONS", "OPTIONS"
+        # HEAD = "HEAD", "HEAD"
+        POST = "POST", "POST"
+        PUT = "PUT", "PUT"
+        PATCH = "PATCH", "PATCH"
+        # DELETE = "DELETE", "DELETE"
+
+    class ContentType(models.TextChoices):
+        JSON = "application/json", "JSON"
+        FORM = "application/x-www-form-urlencoded", "Form"
+
+    url = models.CharField(
+        max_length=256,
+        null=True,
+        blank=True,
+        validators=[OptionalSchemeURLValidator()],
+    )
+    method = models.CharField(
+        max_length=16,
+        choices=Method.choices,
+        default=Method.GET,
+    )
+    content_type = models.CharField(
+        max_length=128,
+        null=True,
+        blank=True,
+        choices=ContentType.choices,
+    )
+    data_template = models.TextField(
+        null=True,
+        blank=True,
+        help_text="Template za podatke, ki se pošljejo na URL. Lahko uporabiš Django template sintakso.",
+    )
+
+    def __str__(self):
+        return f"Notification Hook {self.id} | {self.url}"
+
+    def send_notification_hook(self, context):
+        if not self.url:
+            return
+
+        content_type = self.content_type
+        if self.method in ["POST", "PUT", "PATCH"] and not content_type:
+            content_type = "application/x-www-form-urlencoded"
+        if self.method in ["GET"] and content_type:
+            content_type = None
+
+        headers = {}
+        if content_type:
+            headers["Content-Type"] = content_type
+
+        if "transaction" not in context:
+            return
+        transaction = context["transaction"]
+        ctx_id = f"novdan.si;{transaction.campaign.slug};{transaction.id}"
+        ctx_kind = f"donation{';monthly' if transaction.subscription else ''}{';flik' if 'flik' in transaction.payment_method else ''}"
+        ctx_name = (
+            transaction.subscriber.name
+            if transaction.subscriber and transaction.subscriber.name
+            else ""
+        )
+        ctx_amount = format(transaction.amount, ".2f")
+        ctx_message = ""
+        ctx = {
+            "id": ctx_id,
+            "kind": ctx_kind,
+            "name": escapejs(ctx_name),
+            "amount": ctx_amount,
+            "message": escapejs(ctx_message),
+        }
+
+        template = engines["django"].from_string(self.data_template)
+        data = template.render({**context, "ctx": ctx})
+
+        try:
+            response = requests.request(
+                method=self.method,
+                url=self.url,
+                headers=headers,
+                data=data,
+                timeout=10,
+            )
+            response.raise_for_status()
+        except Exception as e:
+            # TODO send sentry error
+            print(e)
 
 
 class DonationCampaign(Timestamped):

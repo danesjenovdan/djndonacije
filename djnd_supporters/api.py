@@ -697,6 +697,8 @@ class GenericDonationCampaign(views.APIView):
 
         msg = f"Dinozaverka nam je podarila {payment_type} donacijo za [ { donation_campaign.name } ] v višini: {donation.amount}"
         send_zulip_msg(msg, "podpri", "nove donacije")
+        for hook in donation_campaign.notification_hooks.all():
+            hook.send_notification_hook({"transaction": donation})
 
         response = {
             "msg": "Thanks <3",
@@ -1098,6 +1100,7 @@ class BraintreeWebhookApiView(views.APIView):
         )
         subscription = None
 
+        new_transaction = None
         event = webhook_notification.kind
         try:
             if "subscription" in webhook_notification.subject:
@@ -1297,6 +1300,13 @@ class BraintreeWebhookApiView(views.APIView):
         if subscription:
             msg = f':bell:  Event "{event}" was triggered on braintree. {subscription.campaign.name} -> {subscription.amount} {subscription.subscription_id}'
             send_zulip_msg(msg, "podpri", "nove donacije")
+            if (
+                event
+                == braintree.WebhookNotification.Kind.SubscriptionChargedSuccessfully
+                and new_transaction
+            ):
+                for hook in subscription.campaign.notification_hooks.all():
+                    hook.send_notification_hook({"transaction": new_transaction})
 
         return Response(status=204)
 
@@ -1476,6 +1486,8 @@ class FlikCallback(views.APIView):
                 else:
                     msg = f"Dinozaverka nam je podarila flik donacijo za [ { flik_payment.campaign.name } ] v višini: {flik_payment.amount}"
                 send_zulip_msg(msg, "podpri", "nove donacije")
+                for hook in flik_payment.campaign.notification_hooks.all():
+                    hook.send_notification_hook({"transaction": flik_payment})
             elif flik_result_response.status == "refund":
                 flik_payment.is_paid = False
                 flik_payment.save()
