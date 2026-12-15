@@ -114,7 +114,6 @@ class DonationCampaignAdmin(admin.ModelAdmin):
             "Donacije",
             {
                 "fields": [
-                    "slack_report_channel",
                     "has_upn",
                     "iban",
                     "upn_name",

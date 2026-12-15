@@ -27,7 +27,6 @@ dependencies = [
     "django-modeltranslation==0.20.6",
     "django-behaviors==0.5.1",
     "django-import-export==4.4.3",
-    "slackclient==2.9.4",
     "qrcodegen==1.8.0",
 ]
 

@@ -307,12 +307,6 @@ class DonationCampaign(Timestamped):
         null=True,
         blank=True,
     )
-    slack_report_channel = models.TextField(
-        blank=False,
-        null=False,
-        default="#djnd-bot",
-        help_text="Slack channel for events reporting. Starts with #",
-    )
     charged_unsuccessfully_email = models.IntegerField(
         null=True,
         blank=True,
