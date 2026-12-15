@@ -11,6 +11,7 @@ from djnd_supporters.models import (
     BraintreeApi,
     CampaignQuestion,
     DonationCampaign,
+    DonationNotificationHook,
     FlikApi,
     Iban,
     PredefinedAmount,
@@ -83,8 +84,17 @@ class CampaignQuestionInlineAdmin(admin.StackedInline):
     extra = 0
 
 
+class DonationNotificationHookInlineAdmin(admin.TabularInline):
+    model = DonationNotificationHook.campaigns.through
+    extra = 0
+
+
 class DonationCampaignAdmin(admin.ModelAdmin):
-    inlines = [CampaignQuestionInlineAdmin, AmountInlineAdmin]
+    inlines = [
+        CampaignQuestionInlineAdmin,
+        AmountInlineAdmin,
+        DonationNotificationHookInlineAdmin,
+    ]
     readonly_fields = [
         "mautic_manage_subscription_url",
         "mautic_confirm_subscription_url",
@@ -114,7 +124,6 @@ class DonationCampaignAdmin(admin.ModelAdmin):
             "Donacije",
             {
                 "fields": [
-                    "slack_report_channel",
                     "has_upn",
                     "iban",
                     "upn_name",
@@ -271,6 +280,20 @@ class BraintreeApiAdmin(admin.ModelAdmin):
     export_link.short_description = "Export"
 
 
+class DonationNotificationHookAdmin(admin.ModelAdmin):
+    readonly_fields = ("created", "modified")
+    fields = (
+        "created",
+        "modified",
+        # "campaigns",
+        "url",
+        "method",
+        "content_type",
+        "data_template",
+    )
+    search_fields = ["url"]
+
+
 admin.site.register(Iban, IbanAdmin)
 admin.site.register(FlikApi, FlikApiAdmin)
 admin.site.register(BraintreeApi, BraintreeApiAdmin)
@@ -279,6 +302,7 @@ admin.site.register(Subscription, SubscriptionAdmin)
 admin.site.register(DonationCampaign, DonationCampaignAdmin)
 admin.site.register(Subscriber, SubscriberAdmin)
 admin.site.register(Account, AccountAdmin)
+admin.site.register(DonationNotificationHook, DonationNotificationHookAdmin)
 
 
 _SETTINGS_MODELS = {"Account", "FlikApi", "Iban", "BraintreeApi"}

@@ -6,7 +6,7 @@ from django.conf import settings
 from djnd_supporters import models
 from djnd_supporters.mautic_api import MauticApi
 from djndonacije import payment
-from djndonacije.message_utils import send_slack_msg, send_zulip_msg
+from djndonacije.message_utils import send_zulip_msg
 
 mautic_api = MauticApi()
 
@@ -197,9 +197,7 @@ def save_answers(answers, mautic_id):
                         mautic_api.addContactToASegment(
                             question_obj.segment_id, mautic_id
                         )
-                        # send slack message
                         msg = f"Nova naročnina na novičnik [ {question_obj.donation_campaign.name} ] ({mautic_id})"
-                        # send_slack_msg(msg, "#novicnik-bot")
                         send_zulip_msg(msg, "novičnik", "nove naročnine")
                     mautic_api.sendEmail(
                         question_obj.welcome_email_tempalte,
@@ -209,11 +207,9 @@ def save_answers(answers, mautic_id):
                 else:
                     # add contact
                     mautic_api.addContactToASegment(question_obj.segment_id, mautic_id)
-                    # send slack message
                     msg = f"""
 Nova naročnina na novičnik [ {question_obj.donation_campaign.name} {question_obj.id}] ({mautic_id})
 Segment checkbox nima nastavljenega welcome email template-a, zato ni bilo poslano dobrodošlo sporočilo,
 ampak vseeno je bil kontakt dodan v segment.
                     """
-                    # send_slack_msg(msg, "#novicnik-bot")
                     send_zulip_msg(msg, "novičnik", "nove naročnine")

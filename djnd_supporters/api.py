@@ -18,7 +18,7 @@ from djnd_supporters.flik_utils import create_flik_request, normalize_phone_numb
 from djnd_supporters.mautic_api import MauticApi
 from djnd_supporters.views import getPDForDonation
 from djndonacije import payment
-from djndonacije.message_utils import send_slack_msg, send_zulip_msg
+from djndonacije.message_utils import send_zulip_msg
 from djndonacije.qrcode import UPNQRException, generate_upnqr_svg
 
 mautic_api = MauticApi()
@@ -192,7 +192,6 @@ class ManageSegments(views.APIView):
             )
 
         if contact_id:
-            # send slack message
             campaign = models.DonationCampaign.objects.filter(
                 segment=segment_id
             ).first()
@@ -201,7 +200,6 @@ class ManageSegments(views.APIView):
                     {"msg": "Campaign not found"}, status=status.HTTP_404_NOT_FOUND
                 )
             msg = f"Nova naročnina na novičnik [ {campaign.name} ] {contact_id})"
-            # send_slack_msg(msg, "#novicnik-bot")
             send_zulip_msg(msg, "novičnik", "nove naročnine")
             response, response_status = mautic_api.addContactToASegment(
                 segment_id, contact_id
@@ -692,15 +690,15 @@ class GenericDonationCampaign(views.APIView):
             else:
                 return Response({"error": "Payment data not created"}, status=400)
 
-        # send slack msg
         try:
             name = name.split(" ")[0]
         except:
             pass
 
         msg = f"Dinozaverka nam je podarila {payment_type} donacijo za [ { donation_campaign.name } ] v višini: {donation.amount}"
-        # send_slack_msg(msg, donation_campaign.slack_report_channel)
         send_zulip_msg(msg, "podpri", "nove donacije")
+        for hook in donation_campaign.notification_hooks.all():
+            hook.send_notification_hook({"transaction": donation})
 
         response = {
             "msg": "Thanks <3",
@@ -985,7 +983,6 @@ class GenericCampaignSubscription(views.APIView):
                 capture_exception(e)
                 return Response({"msg": "Payment data not created"}, status=400)
 
-        # send slack msg
         try:
             name = name.split(" ")[0]
         except:
@@ -1103,6 +1100,7 @@ class BraintreeWebhookApiView(views.APIView):
         )
         subscription = None
 
+        new_transaction = None
         event = webhook_notification.kind
         try:
             if "subscription" in webhook_notification.subject:
@@ -1301,8 +1299,14 @@ class BraintreeWebhookApiView(views.APIView):
 
         if subscription:
             msg = f':bell:  Event "{event}" was triggered on braintree. {subscription.campaign.name} -> {subscription.amount} {subscription.subscription_id}'
-            # send_slack_msg(msg, subscription.campaign.slack_report_channel)
             send_zulip_msg(msg, "podpri", "nove donacije")
+            if (
+                event
+                == braintree.WebhookNotification.Kind.SubscriptionChargedSuccessfully
+                and new_transaction
+            ):
+                for hook in subscription.campaign.notification_hooks.all():
+                    hook.send_notification_hook({"transaction": new_transaction})
 
         return Response(status=204)
 
@@ -1481,8 +1485,9 @@ class FlikCallback(views.APIView):
                     msg = f"Dinozaverka nam je podarila {trans_count}. mesečno flik donacijo za [ { flik_payment.campaign.name } ] v višini: {flik_payment.amount}"
                 else:
                     msg = f"Dinozaverka nam je podarila flik donacijo za [ { flik_payment.campaign.name } ] v višini: {flik_payment.amount}"
-                # send_slack_msg(msg, flik_payment.campaign.slack_report_channel)
                 send_zulip_msg(msg, "podpri", "nove donacije")
+                for hook in flik_payment.campaign.notification_hooks.all():
+                    hook.send_notification_hook({"transaction": flik_payment})
             elif flik_result_response.status == "refund":
                 flik_payment.is_paid = False
                 flik_payment.save()
